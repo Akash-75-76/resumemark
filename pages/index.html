@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ResumeMark: check your resume against a job</title>
+<meta name="description" content="Upload a resume and paste a job. See which requirements your resume proves, which it misses, and how to fix it.">
+<meta name="theme-color" content="#2b3fd6">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body data-rewrite="{{rewrite}}">
+<header>
+  <p class="brand">ResumeMark</p>
+  <a href="https://github.com/Akash-75-76/resumemark">Code on GitHub</a>
+</header>
+<main>
+  <section id="start">
+    <h1>Mark up a job post with proof from your resume</h1>
+    <p class="lead">Green means your resume shows it. Pink means it doesn't yet. Click any marked line to see why.</p>
+    <form id="form">
+      <div class="inputs">
+        <div class="field">
+          <label for="file">Your resume</label>
+          <div id="drop">
+            <input id="file" name="resume" type="file" accept=".pdf,.docx,.txt">
+            <p id="filename"><strong>Choose a file</strong> or drop it here</p>
+            <p class="hint">PDF, .docx or .txt, up to 4 MB</p>
+          </div>
+          <p class="hint">It is read once and never saved.</p>
+        </div>
+        <div class="field">
+          <label for="job">The job post</label>
+          <textarea id="job" name="job" rows="11" maxlength="15000" placeholder="Paste the role and requirements here. Leave this empty to check only the resume."></textarea>
+        </div>
+      </div>
+      <div class="send">
+        <button class="main" type="submit">Check my resume</button>
+        <button type="button" id="example">Try an example</button>
+        <p id="status" role="status"></p>
+      </div>
+    </form>
+  </section>
+
+  <section id="result" hidden>
+    <div class="top">
+      <div class="score" id="score"><strong></strong><span>out of 100</span></div>
+      <div>
+        <h1 id="verdict" tabindex="-1"></h1>
+        <p class="lead" id="detail"></p>
+        <button type="button" id="again">Check another</button>
+      </div>
+    </div>
+    <div class="columns" id="jobpart">
+      <article class="paper">
+        <h2>The job post, marked</h2>
+        <p class="key"><mark class="yes">Shown</mark> <mark class="partly">Partly</mark> <mark class="no">Not found</mark></p>
+        <div id="marked"></div>
+      </article>
+      <aside>
+        <div id="why" aria-live="polite"></div>
+        <div id="skills"></div>
+      </aside>
+    </div>
+    <section id="writing">
+      <h2></h2>
+      <ul id="checks"></ul>
+    </section>
+  </section>
+
+  <section class="about">
+    <h2>How the score works</h2>
+    <p>45% is the skills the job names, 35% is how well your lines match each requirement in meaning, and 20% is how the resume is written. The meaning part uses MiniLM, a small language model, so “shipped containers” can match “deploy with Docker”.</p>
+    <p>Companies use different software, and many have no score at all. Use this to find gaps, not as a promise. Never add a skill you don't have.</p>
+  </section>
+</main>
+<footer>Built by <a href="https://akash-deshmukh.vercel.app">Akash Deshmukh</a></footer>
+<script type="module" src="/app.js"></script>
+</body>
+</html>

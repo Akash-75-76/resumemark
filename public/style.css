@@ -1,0 +1,84 @@
+@font-face { font-family: Bricolage; src: url(/fonts/bricolage.woff2) format("woff2"); font-weight: 200 800; font-display: swap; }
+@font-face { font-family: "Source Serif"; src: url(/fonts/source-serif.woff2) format("woff2"); font-weight: 200 900; font-display: swap; }
+:root { --desk: #d5dcf2; --paper: #fff; --ink: #12173a; --soft: #474d75; --pen: #2b3fd6; --yes: #a8f06a; --partly: #ffe45c; --no: #ffb3d1; --line: #a9b3d6; }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--desk); color: var(--ink); font: 400 1.0625rem/1.55 Bricolage, system-ui, sans-serif; }
+h1, h2, h3 { line-height: 1.12; margin: 0; text-wrap: balance; }
+h1 { font-size: clamp(2.1rem, 5vw, 3.5rem); font-weight: 800; letter-spacing: -.02em; max-width: 18em; }
+h2 { font-size: 1.5rem; font-weight: 700; }
+h3 { font-size: 1.1rem; font-weight: 700; }
+h1:focus { outline: none; }
+a { color: inherit; text-underline-offset: 3px; }
+button, textarea, input { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--pen); outline-offset: 2px; }
+header, main, footer { max-width: 76rem; margin: 0 auto; padding: 1.1rem 1.25rem; }
+header { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+.brand { margin: 0; font-size: 1.35rem; font-weight: 800; background: linear-gradient(var(--yes) 0 0) 0 88% / 100% .5em no-repeat; padding: 0 .25em; }
+footer { border-top: 2px solid var(--ink); margin-top: 3rem; }
+.lead { font-size: 1.2rem; color: var(--soft); max-width: 42rem; margin: .7rem 0 1.6rem; }
+
+.inputs { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); gap: 1.5rem; }
+.field { display: flex; flex-direction: column; }
+.field > label { font-weight: 700; font-size: 1.15rem; margin-bottom: .4rem; }
+.hint { color: var(--soft); margin: .4rem 0 0; font-size: 1rem; }
+#drop { position: relative; flex: 1; min-height: 11rem; background: var(--paper); border: 2px dashed var(--pen); display: grid; place-content: center; text-align: center; padding: 1rem; overflow-wrap: anywhere; }
+#drop.over, #drop:hover { background: #eef1ff; }
+#drop:has(:focus-visible) { outline: 3px solid var(--pen); outline-offset: 2px; }
+#drop input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+#drop p { margin: 0; }
+#filename strong { color: var(--pen); font-size: 1.2rem; }
+textarea { width: 100%; flex: 1; padding: .9rem 1rem; border: 2px solid var(--ink); background: var(--paper); font: 400 1.05rem/1.55 "Source Serif", Georgia, serif; resize: vertical; border-radius: 0; }
+textarea::placeholder { color: #666c92; }
+.send { display: flex; flex-wrap: wrap; gap: .75rem; align-items: center; margin-top: 1.25rem; }
+.send button, #again { min-height: 50px; padding: .5rem 1.3rem; border: 2px solid var(--ink); background: var(--paper); font-weight: 700; cursor: pointer; }
+button.main { background: var(--pen); border-color: var(--pen); color: #fff; }
+button.main:hover { background: #1f30b0; }
+button:disabled { opacity: .55; cursor: default; }
+#status { margin: 0; font-weight: 600; }
+.bad { color: #a30b45; }
+
+.top { display: flex; gap: 1.5rem 2.5rem; align-items: center; margin-bottom: 2rem; }
+.top .lead { margin-bottom: 1rem; }
+.score { flex: none; display: grid; text-align: center; background: var(--pen); color: #fff; padding: 1.2rem 1.6rem 1rem; }
+.score strong { font-size: 6rem; line-height: .9; font-weight: 800; font-variant-numeric: tabular-nums; }
+.columns { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 2rem; align-items: start; }
+.paper { background: var(--paper); padding: clamp(1.1rem, 3vw, 2.4rem); }
+.key { display: flex; flex-wrap: wrap; gap: .5rem; margin: .7rem 0 1.4rem; }
+mark { color: inherit; padding: .1em .5em; }
+mark.yes, #marked .ask.yes { background: var(--yes); } mark.partly, #marked .ask.partly { background: var(--partly); } mark.no, #marked .ask.no { background: var(--no); }
+#marked { white-space: pre-wrap; font: 400 1.12rem/1.95 "Source Serif", Georgia, serif; overflow-wrap: anywhere; }
+#marked .ask { padding: .18em .3em; cursor: pointer; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+#marked .ask:hover { text-decoration: underline; text-underline-offset: 3px; }
+#marked [aria-pressed=true] { outline: 3px solid var(--ink); }
+aside { position: sticky; top: 1rem; display: grid; gap: 1.5rem; }
+#why { background: var(--paper); padding: 1.25rem; border-top: 12px solid var(--no); }
+#why.yes { border-color: var(--yes); } #why.partly { border-color: var(--partly); } #why:empty { display: none; }
+#why p { margin: .6rem 0 0; }
+blockquote { margin: .5rem 0 0; padding: .7rem .9rem; background: #eef1ff; font: 400 1.05rem/1.5 "Source Serif", Georgia, serif; }
+#skills h3 { margin-bottom: .2rem; } #skills p { margin: 0 0 1rem; }
+
+#writing { margin-top: 3rem; }
+#checks { list-style: none; padding: 0; margin: 1rem 0 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 21rem), 1fr)); gap: 1.4rem 2rem; }
+#checks > li { border-top: 6px solid var(--yes); padding-top: .7rem; min-width: 0; }
+#checks > .fix { border-color: var(--no); }
+#checks p { margin: .3rem 0 0; }
+#checks ul { margin: .7rem 0 0; padding-left: 1.1rem; font-family: "Source Serif", Georgia, serif; }
+#checks li li { margin-bottom: .5rem; }
+.small { min-height: 44px; padding: .2rem 0; border: 0; background: none; color: var(--pen); font: 700 1rem Bricolage, sans-serif; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; text-align: left; }
+#checks .better { background: var(--yes); padding: .4rem .6rem; }
+.about { margin-top: 3.5rem; max-width: 46rem; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+@media (max-width: 860px) {
+  .inputs, .columns { grid-template-columns: minmax(0, 1fr); }
+  .top { align-items: flex-start; flex-direction: column; }
+  .score { grid-auto-flow: column; align-items: baseline; gap: .6rem; padding: .8rem 1.1rem; }
+  .score strong { font-size: 4rem; }
+  #drop { min-height: 8rem; }
+  .paper { margin: 0 -1.25rem; }
+  aside { position: static; }
+  #marked #why { white-space: normal; background: #eef1ff; margin: .5rem 0 .9rem; font: 400 1.0625rem/1.5 Bricolage, sans-serif; }
+  #marked #why blockquote { background: #fff; }
+  .send button { flex: 1 1 9rem; }
+}
